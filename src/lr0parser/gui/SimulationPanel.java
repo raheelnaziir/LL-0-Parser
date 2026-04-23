@@ -97,17 +97,19 @@ public class SimulationPanel extends JPanel {
         speedPanel.add(fastLbl);
 
         // State display
-        stateLabel = new JLabel(" Current State: —");
-        stateLabel.setHorizontalAlignment(SwingConstants.LEFT);
-        
-        stateLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
+        stateLabel = new JLabel("  Current State: —");
+        stateLabel.setFont(new Font("Courier New", Font.BOLD, 13));
         stateLabel.setForeground(new Color(100, 200, 255));
         stateLabel.setBackground(PANEL_BG);
         stateLabel.setOpaque(true);
         stateLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        stateLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        stateLabel.setHorizontalAlignment(SwingConstants.LEFT);
 
         // Progress bar
         progressBar = new JProgressBar(0, 100);
+        progressBar.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
         progressBar.setBackground(new Color(20, 30, 60));
         progressBar.setForeground(new Color(60, 150, 255));
         progressBar.setBorder(BorderFactory.createLineBorder(new Color(40, 70, 130)));
@@ -122,22 +124,25 @@ public class SimulationPanel extends JPanel {
         statusLabel.setBorder(BorderFactory.createEmptyBorder(4, 10, 4, 10));
 
         // Transition log
-        JLabel logHeader = new JLabel(" Transition Log:");
-        logHeader.setHorizontalAlignment(SwingConstants.LEFT);
-        
+        JLabel logHeader = new JLabel("  Transition Log:");
         logHeader.setFont(new Font("Courier New", Font.BOLD, 11));
         logHeader.setForeground(new Color(120, 160, 220));
+        logHeader.setAlignmentX(Component.LEFT_ALIGNMENT);
+        logHeader.setHorizontalAlignment(SwingConstants.LEFT);
 
         logArea = new JTextArea(4, 30);
-        logArea.setBackground(new Color(12, 18, 32));
-        logArea.setForeground(new Color(160, 210, 255));
-        logArea.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        logArea.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        //logArea.setBackground(new Color(12, 18, 32));
+        logArea.setBackground(Color.WHITE);
+        logArea.setForeground(Color.BLACK);
+        logArea.setFont(new Font("Monospaced", Font.PLAIN, 13));
         logArea.setEditable(false);
         logArea.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
 
         JScrollPane logScroll = new JScrollPane(logArea);
         logScroll.setBorder(BorderFactory.createLineBorder(new Color(40, 70, 130), 1));
         logScroll.setPreferredSize(new Dimension(0, 90));
+        logScroll.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         centerPanel.add(btnPanel);
         centerPanel.add(speedPanel);
@@ -154,6 +159,9 @@ public class SimulationPanel extends JPanel {
         // Init timer
         timer = new Timer(800, e -> advanceStep());
         timer.setInitialDelay(0);
+        
+        btnPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        speedPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
     }
 
     public void setDFA(DFA dfa) {
