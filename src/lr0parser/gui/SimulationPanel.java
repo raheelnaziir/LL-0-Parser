@@ -41,7 +41,7 @@ public class SimulationPanel extends JPanel {
 
         // Header
         JLabel header = new JLabel("  SIMULATION CONTROLS");
-        header.setFont(new Font("Courier New", Font.BOLD, 13));
+        header.setFont(new Font("Courier New", Font.BOLD, 15));
         header.setForeground(Color.WHITE);
         header.setBackground(HEADER_BG);
         header.setOpaque(true);
@@ -79,7 +79,7 @@ public class SimulationPanel extends JPanel {
         JLabel speedLabel = new JLabel("Speed:");
         speedLabel.setForeground(new Color(120, 160, 220));
         speedLabel.setFont(new Font("Monospaced", Font.PLAIN, 11));
-        speedSlider = new JSlider(100, 2000, 800);
+        speedSlider = new JSlider(100, 2000, 2000);
         speedSlider.setBackground(BG);
         speedSlider.setForeground(new Color(100, 160, 255));
         speedSlider.setPreferredSize(new Dimension(120, 25));
@@ -97,8 +97,8 @@ public class SimulationPanel extends JPanel {
         speedPanel.add(fastLbl);
 
         // State display
-        stateLabel = new JLabel("  Current State: —");
-        stateLabel.setFont(new Font("Courier New", Font.BOLD, 13));
+        stateLabel = new JLabel(" Current State: —");
+        stateLabel.setFont(new Font("Courier New", Font.BOLD, 15));
         stateLabel.setForeground(new Color(100, 200, 255));
         stateLabel.setBackground(PANEL_BG);
         stateLabel.setOpaque(true);

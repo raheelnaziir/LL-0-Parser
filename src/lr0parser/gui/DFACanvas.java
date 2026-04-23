@@ -50,7 +50,7 @@ public class DFACanvas extends JPanel implements MouseWheelListener, MouseListen
         setBackground(BG_COLOR);
         setBackground(Color.WHITE);
         setPreferredSize(new Dimension(900, 600));
-        addMouseWheelListener(this);
+        //addMouseWheelListener(this);
         addMouseListener(this);
         addMouseMotionListener(this);
 
