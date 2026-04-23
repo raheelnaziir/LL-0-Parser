@@ -98,6 +98,8 @@ public class SimulationPanel extends JPanel {
 
         // State display
         stateLabel = new JLabel(" Current State: —");
+        stateLabel.setHorizontalAlignment(SwingConstants.LEFT);
+        
         stateLabel.setFont(new Font("Monospaced", Font.BOLD, 15));
         stateLabel.setForeground(new Color(100, 200, 255));
         stateLabel.setBackground(PANEL_BG);
