@@ -55,8 +55,10 @@ public class ParserTable {
                     String lhs = item.getProduction().getLhs();
 
                     if (lhs.equals(augStart)) {
-                        // Accept action
-                        setAction(sid, "$", ACCEPT, state);
+                        // Accept action on ALL terminals (LR(0) reduces on all terminals)
+                        for (String term : terminals) {
+                            setAction(sid, term, ACCEPT, state);
+                        }
                     } else {
                         // Reduce action: r<production_index>
                         int prodIdx = grammar.getProductions().indexOf(item.getProduction());

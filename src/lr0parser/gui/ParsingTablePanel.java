@@ -8,9 +8,6 @@ import java.awt.*;
 import java.util.*;
 import java.util.List;
 
-/**
- * Panel that displays the LR(0) ACTION and GOTO parsing table.
- */
 public class ParsingTablePanel extends JPanel {
 
     private static final Color BG         = new Color(15, 20, 35);
@@ -43,6 +40,7 @@ public class ParsingTablePanel extends JPanel {
 
         table = new JTable();
         table.setBackground(ROW_ODD);
+        //table.setBackground(Color.WHITE);
         table.setForeground(CELL_FG);
         table.setFont(new Font("Monospaced", Font.PLAIN, 12));
         table.setRowHeight(24);
