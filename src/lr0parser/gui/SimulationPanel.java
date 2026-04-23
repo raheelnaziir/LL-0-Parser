@@ -123,6 +123,8 @@ public class SimulationPanel extends JPanel {
 
         // Transition log
         JLabel logHeader = new JLabel(" Transition Log:");
+        logHeader.setHorizontalAlignment(SwingConstants.LEFT);
+        
         logHeader.setFont(new Font("Courier New", Font.BOLD, 11));
         logHeader.setForeground(new Color(120, 160, 220));
 
