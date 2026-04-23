@@ -71,13 +71,18 @@ public class ParserTable {
                 }
             }
 
-            // Shift/Goto from transitions
+         // Shift/Goto from transitions
             for (Map.Entry<String, State> entry : state.getTransitions().entrySet()) {
                 String sym = entry.getKey();
                 State target = entry.getValue();
 
                 if (grammar.getTerminals().contains(sym)) {
-                    // Shift action
+                    // Skip shift if this state is already an accepting state
+                    // Accepting state takes full priority — no shifts allowed
+                    boolean isAcceptingState = actionTable.get(sid).values()
+                            .stream().anyMatch(a -> a.equals(ACCEPT));
+                    if (isAcceptingState) continue;
+
                     String shiftAction = "s" + target.getId();
                     setAction(sid, sym, shiftAction, state);
                 } else if (grammar.getNonTerminals().contains(sym) && !sym.equals(augStart)) {

@@ -230,6 +230,9 @@ public class DFACanvas extends JPanel implements MouseWheelListener, MouseListen
 
     private void drawTransitions(Graphics2D g2) {
         for (State from : dfa.getStates()) {
+            // Don't draw outgoing arrows from accepting states
+            if (isAcceptingState(from)) continue;
+
             for (Map.Entry<String, State> entry : from.getTransitions().entrySet()) {
                 String symbol = entry.getKey();
                 State to = entry.getValue();
