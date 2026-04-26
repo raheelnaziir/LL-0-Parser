@@ -169,12 +169,14 @@ public class ParsingTablePanel extends JPanel {
             StringBuilder sb = new StringBuilder(" CONFLICTS: ");
             for (String c : pt.getConflicts()) sb.append(c).append("  |  ");
             statusLabel.setText(sb.toString());
-            statusLabel.setForeground(new Color(255, 100, 100));
+            //statusLabel.setForeground(new Color(255, 100, 100));
+            statusLabel.setForeground(Color.RED);
         } else {
             statusLabel.setText("   Grammar is LR(0) — No conflicts detected.  " +
                 "Legend:  s=shift  r=reduce  acc=accept  numbers=goto");
-            //statusLabel.setForeground(new Color(80, 200, 120));
-            statusLabel.setForeground(Color.RED);
+            statusLabel.setForeground(new Color(80, 200, 120));
+            statusLabel.setFont(new Font("Monospaced", Font.BOLD, 12));
+            //statusLabel.setForeground(Color.RED);
         }
 
         table.revalidate();
