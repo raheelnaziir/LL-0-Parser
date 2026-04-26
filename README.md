@@ -25,23 +25,12 @@ A complete Java Swing application for visualizing and simulating LR(0) parsing.
 
 ## How to Run
 
-### Option A — Prebuilt JAR (fastest)
+### Option A — Prebuilt JAR 
 ```bash
 java -jar LR0ParserSimulator.jar
 ```
 
-### Option B — Shell script (Linux/macOS)
-```bash
-chmod +x run.sh
-./run.sh
-```
-
-### Option C — Batch script (Windows)
-```
-run.bat
-```
-
-### Option D — Manual compile
+### Option B — Manual compile
 ```bash
 # Compile
 find src -name "*.java" | xargs javac -d out
@@ -69,17 +58,6 @@ Rules:
 
 ---
 
-## DFA Controls
-
-| Control              | Action                  |
-|----------------------|-------------------------|
-| Mouse Wheel          | Zoom In / Out           |
-| Right-Click + Drag   | Pan                     |
-| `+` / `-` keys       | Zoom In / Out           |
-| `0` key              | Reset view              |
-| ⊙ button             | Reset view              |
-
----
 
 ## Parsing Table Legend
 
@@ -93,36 +71,6 @@ Rules:
 
 ---
 
-## Project Structure
-
-```
-LR0ParserSimulator/
-├── src/
-│   └── lr0parser/
-│       ├── Main.java               ← Entry point
-│       ├── model/
-│       │   ├── Grammar.java        ← CFG representation & parser
-│       │   ├── Production.java     ← Single production rule
-│       │   ├── Item.java           ← LR(0) item with dot position
-│       │   ├── State.java          ← DFA state (set of items)
-│       │   ├── DFA.java            ← Canonical item set builder
-│       │   └── ParserTable.java    ← ACTION/GOTO table generator
-│       ├── gui/
-│       │   ├── MainWindow.java     ← Main application frame
-│       │   ├── GrammarInputPanel.java  ← Grammar text input
-│       │   ├── DFACanvas.java      ← DFA graph renderer (zoom/pan)
-│       │   ├── ParsingTablePanel.java  ← Table view
-│       │   └── SimulationPanel.java    ← Animation controls
-│       └── util/
-│           └── DFALayout.java      ← State layout algorithm
-├── out/                            ← Compiled classes
-├── LR0ParserSimulator.jar          ← Runnable JAR
-├── run.sh                          ← Linux/macOS launcher
-├── run.bat                         ← Windows launcher
-└── README.md
-```
-
----
 
 ## Sample Grammars
 
