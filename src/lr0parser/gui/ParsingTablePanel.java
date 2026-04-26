@@ -10,18 +10,18 @@ import java.util.List;
 
 public class ParsingTablePanel extends JPanel {
 
-    private static final Color BG         = new Color(15, 20, 35);
-    private static final Color HEADER_BG  = new Color(30, 50, 100);
-    private static final Color ROW_ODD    = new Color(20, 28, 50);
-    private static final Color ROW_EVEN   = new Color(25, 35, 60);
-    private static final Color CELL_FG    = new Color(200, 225, 255);
-    private static final Color HEADER_FG  = new Color(150, 200, 255);
-    private static final Color ACCEPT_FG  = new Color(80, 220, 120);
-    private static final Color SHIFT_FG   = new Color(100, 180, 255);
-    private static final Color REDUCE_FG  = new Color(255, 200, 80);
-    private static final Color CONFLICT_FG= new Color(255, 80, 80);
-    private static final Color SECTION_HDR= new Color(40, 80, 150);
-    private static final Color DIVIDER    = new Color(60, 100, 180);
+	private static final Color BG         = Color.WHITE;
+	private static final Color HEADER_BG  = new Color(220, 230, 245);
+	private static final Color ROW_ODD    = Color.WHITE;
+	private static final Color ROW_EVEN   = new Color(240, 245, 255);
+	private static final Color CELL_FG    = Color.BLACK;
+	private static final Color HEADER_FG  = new Color(20, 50, 120);
+	private static final Color ACCEPT_FG  = new Color(0, 140, 60);
+	private static final Color SHIFT_FG   = new Color(0, 80, 180);
+	private static final Color REDUCE_FG  = new Color(160, 100, 0);
+	private static final Color CONFLICT_FG= new Color(200, 0, 0);
+	private static final Color SECTION_HDR= new Color(180, 200, 230);
+	private static final Color DIVIDER    = new Color(150, 180, 220);
 
     private JTable table;
     private JLabel statusLabel;
@@ -32,8 +32,8 @@ public class ParsingTablePanel extends JPanel {
 
         JLabel title = new JLabel("  LR(0) PARSING TABLE");
         title.setFont(new Font("Monospaced", Font.BOLD, 15));
-        title.setForeground(Color.WHITE);
-        title.setBackground(HEADER_BG);
+        title.setForeground(new Color(20, 50, 120));
+        title.setBackground(new Color(200, 215, 240));
         title.setOpaque(true);
         title.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         add(title, BorderLayout.NORTH);
@@ -53,15 +53,15 @@ public class ParsingTablePanel extends JPanel {
         table.setSelectionBackground(new Color(60, 100, 180, 120));
 
         JScrollPane scroll = new JScrollPane(table);
-        scroll.setBackground(BG);
-        scroll.getViewport().setBackground(BG);
+        scroll.setBackground(Color.WHITE);
+        scroll.getViewport().setBackground(Color.WHITE);
         scroll.setBorder(BorderFactory.createEmptyBorder(4, 4, 4, 4));
         add(scroll, BorderLayout.CENTER);
 
         statusLabel = new JLabel("  Build a grammar to generate the parsing table.");
         statusLabel.setFont(new Font("Monospaced", Font.ITALIC, 11));
-        statusLabel.setForeground(new Color(120, 160, 220));
-        statusLabel.setBackground(new Color(20, 28, 48));
+        statusLabel.setForeground(new Color(40, 80, 160));
+        statusLabel.setBackground(new Color(220, 230, 245));
         statusLabel.setOpaque(true);
         statusLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         add(statusLabel, BorderLayout.SOUTH);
@@ -111,34 +111,22 @@ public class ParsingTablePanel extends JPanel {
                     boolean sel, boolean foc, int row, int col) {
                 super.getTableCellRendererComponent(t, val, sel, foc, row, col);
                 String v = val == null ? "" : val.toString();
-                setHorizontalAlignment(col == 0 ? CENTER : CENTER);
+                setHorizontalAlignment(CENTER);
+                setForeground(Color.BLACK);
+                setFont(new Font("Courier New", Font.PLAIN, 12));
                 setBackground(row % 2 == 0 ? ROW_EVEN : ROW_ODD);
                 setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 6));
 
                 if (col == 0) {
-                    setForeground(HEADER_FG);
-                    setFont(new Font("Monospaced", Font.BOLD, 12));
+                    setFont(new Font("Courier New", Font.BOLD, 12));
                     setBackground(HEADER_BG);
-                } else if (v.startsWith("acc")) {
-                    setForeground(ACCEPT_FG);
-                    setFont(new Font("Monospaced", Font.BOLD, 12));
-                } else if (v.startsWith("s")) {
-                    setForeground(SHIFT_FG);
-                    setFont(new Font("Monospaced", Font.PLAIN, 12));
-                } else if (v.startsWith("r")) {
-                    setForeground(REDUCE_FG);
-                    setFont(new Font("Monospaced", Font.PLAIN, 12));
-                } else if (v.contains("CONFLICT")) {
-                    setForeground(CONFLICT_FG);
-                    setFont(new Font("Monospaced", Font.BOLD, 11));
-                } else if (!v.isEmpty() && col > terminals.size()) {
-                    setForeground(new Color(180, 230, 180));
-                    setFont(new Font("Monospaced", Font.PLAIN, 12));
-                } else {
-                    setForeground(CELL_FG);
                 }
 
-                if (sel) setBackground(new Color(60, 100, 180, 150));
+                if (v.contains("CONFLICT")) {
+                    setFont(new Font("Courier New", Font.BOLD, 11));
+                }
+
+                if (sel) setBackground(new Color(180, 200, 240));
                 return this;
             }
         };
@@ -159,8 +147,8 @@ public class ParsingTablePanel extends JPanel {
                 lbl.setOpaque(true);
 
                 if (col == 0) {
-                    lbl.setBackground(new Color(20, 30, 60));
-                    lbl.setForeground(HEADER_FG);
+                    lbl.setBackground(HEADER_BG);
+                    lbl.setForeground(new Color(20, 50, 120));
                 } else if (col <= terminals.size()) {
                     lbl.setBackground(new Color(30, 50, 100));
                     lbl.setForeground(new Color(150, 200, 255));
@@ -185,7 +173,8 @@ public class ParsingTablePanel extends JPanel {
         } else {
             statusLabel.setText("   Grammar is LR(0) — No conflicts detected.  " +
                 "Legend:  s=shift  r=reduce  acc=accept  numbers=goto");
-            statusLabel.setForeground(new Color(80, 200, 120));
+            //statusLabel.setForeground(new Color(80, 200, 120));
+            statusLabel.setForeground(Color.RED);
         }
 
         table.revalidate();
