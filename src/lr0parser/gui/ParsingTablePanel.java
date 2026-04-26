@@ -32,8 +32,8 @@ public class ParsingTablePanel extends JPanel {
 
         JLabel title = new JLabel("  LR(0) PARSING TABLE");
         title.setFont(new Font("Monospaced", Font.BOLD, 15));
-        title.setForeground(new Color(20, 50, 120));
-        title.setBackground(new Color(200, 215, 240));
+        title.setBackground(new Color(18, 25, 45));
+        title.setForeground(new Color(150, 200, 255));
         title.setOpaque(true);
         title.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         add(title, BorderLayout.NORTH);

@@ -120,18 +120,8 @@ public class MainWindow extends JFrame {
         leftPanel.add(grammarPanel, BorderLayout.NORTH);
         leftPanel.add(simPanel, BorderLayout.CENTER);
 
-        // RIGHT: DFA + Table (vertical split)
-        JSplitPane rightSplit = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
-        rightSplit.setBorder(null);
-        rightSplit.setBackground(BG);
-        rightSplit.setDividerSize(5);
-        rightSplit.setDividerLocation(500);
-        rightSplit.setContinuousLayout(true);
-
         // DFA canvas with scroll
         JScrollPane dfaScroll = new JScrollPane(dfaCanvas);
-        //dfaScroll.setBackground(DFACanvas.BG_COLOR);
-        //dfaScroll.getViewport().setBackground(DFACanvas.BG_COLOR);
         dfaScroll.setBackground(Color.WHITE);
         dfaScroll.getViewport().setBackground(Color.WHITE);
         dfaScroll.setBorder(BorderFactory.createLineBorder(DIVIDER, 1));
@@ -139,13 +129,13 @@ public class MainWindow extends JFrame {
         dfaScroll.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
         styleScrollBar(dfaScroll);
 
-        // DFA zoom controls overlay
+        // DFA panel
         JPanel dfaPanel = new JPanel(new BorderLayout(0, 0));
         dfaPanel.setBackground(BG);
         dfaPanel.add(buildDFAToolbar(), BorderLayout.NORTH);
         dfaPanel.add(dfaScroll, BorderLayout.CENTER);
 
-        // Conflict warning banner (hidden by default)
+        // Conflict warning banner
         conflictWarning = new JLabel();
         conflictWarning.setFont(new Font("Monospaced", Font.BOLD, 12));
         conflictWarning.setForeground(new Color(255, 100, 80));
@@ -158,11 +148,16 @@ public class MainWindow extends JFrame {
         // Parsing table
         tablePanel = new ParsingTablePanel();
 
-        rightSplit.setTopComponent(dfaPanel);
-        rightSplit.setBottomComponent(tablePanel);
+        // Tabbed pane — AFTER dfaPanel and tablePanel are ready
+        JTabbedPane rightTabs = new JTabbedPane();
+        rightTabs.setBackground(Color.WHITE);
+        rightTabs.setForeground(Color.BLACK);
+        rightTabs.setFont(new Font("Monospaced", Font.BOLD, 14));
+        rightTabs.addTab("  DFA Visualization  ", dfaPanel);
+        rightTabs.addTab("  Parsing Table  ", tablePanel);
 
         mainSplit.setLeftComponent(leftPanel);
-        mainSplit.setRightComponent(rightSplit);
+        mainSplit.setRightComponent(rightTabs);
 
         add(mainSplit, BorderLayout.CENTER);
 
