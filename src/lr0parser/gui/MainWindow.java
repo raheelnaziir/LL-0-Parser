@@ -29,70 +29,13 @@ public class MainWindow extends JFrame {
         getContentPane().setBackground(BG);
         setLayout(new BorderLayout(0, 0));
 
-        buildMenuBar();
         buildUI();
 
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
     }
-
-    private void buildMenuBar() {
-        JMenuBar menuBar = new JMenuBar();
-        menuBar.setBackground(new Color(15, 22, 45));
-        menuBar.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, DIVIDER));
-
-        JMenu fileMenu = createMenu("File");
-        JMenuItem exitItem = createMenuItem("Exit");
-        exitItem.addActionListener(e -> System.exit(0));
-        fileMenu.add(exitItem);
-
-        JMenu viewMenu = createMenu("View");
-        JMenuItem zoomInItem  = createMenuItem("Zoom In  (+)");
-        JMenuItem zoomOutItem = createMenuItem("Zoom Out (-)");
-        JMenuItem resetItem   = createMenuItem("Reset View");
-        zoomInItem .addActionListener(e -> dfaCanvas.zoomIn());
-        zoomOutItem.addActionListener(e -> dfaCanvas.zoomOut());
-        resetItem  .addActionListener(e -> dfaCanvas.resetView());
-        viewMenu.add(zoomInItem);
-        viewMenu.add(zoomOutItem);
-        viewMenu.addSeparator();
-        viewMenu.add(resetItem);
-
-        JMenu helpMenu = createMenu("Help");
-        JMenuItem aboutItem = createMenuItem("About");
-        aboutItem.addActionListener(e -> showAbout());
-        helpMenu.add(aboutItem);
-
-        menuBar.add(fileMenu);
-        menuBar.add(viewMenu);
-        menuBar.add(helpMenu);
-        setJMenuBar(menuBar);
-
-        // Keyboard shortcuts
-        getRootPane().registerKeyboardAction(
-            e -> dfaCanvas.zoomIn(), KeyStroke.getKeyStroke('+'), JComponent.WHEN_IN_FOCUSED_WINDOW);
-        getRootPane().registerKeyboardAction(
-            e -> dfaCanvas.zoomOut(), KeyStroke.getKeyStroke('-'), JComponent.WHEN_IN_FOCUSED_WINDOW);
-        getRootPane().registerKeyboardAction(
-            e -> dfaCanvas.resetView(), KeyStroke.getKeyStroke('0'), JComponent.WHEN_IN_FOCUSED_WINDOW);
-    }
-
-    private JMenu createMenu(String text) {
-        JMenu m = new JMenu(text);
-        m.setForeground(new Color(160, 200, 255));
-        m.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        return m;
-    }
-
-    private JMenuItem createMenuItem(String text) {
-        JMenuItem item = new JMenuItem(text);
-        item.setBackground(new Color(20, 30, 55));
-        item.setForeground(new Color(180, 215, 255));
-        item.setFont(new Font("Monospaced", Font.PLAIN, 12));
-        return item;
-    }
-
+ 
     private void buildUI() {
         // Top title banner
         JPanel titleBar = buildTitleBar();
@@ -276,20 +219,4 @@ public class MainWindow extends JFrame {
         }
     }
 
-    private void showAbout() {
-        String msg = "<html><body style='font-family:Courier New;padding:10px;'>" +
-            "<b>LR(0) Parser Simulator</b><br><br>" +
-            "A complete LR(0) parsing tool with:<br>" +
-            "• Canonical item set construction<br>" +
-            "• DFA visualization with zoom/pan<br>" +
-            "• ACTION/GOTO table generation<br>" +
-            "• Conflict detection<br>" +
-            "• Real-time animation<br><br>" +
-            "<b>Controls:</b><br>" +
-            "• Mouse wheel: Zoom DFA<br>" +
-            "• Right-drag: Pan DFA<br>" +
-            "• +/- keys: Zoom in/out<br>" +
-            "</body></html>";
-        JOptionPane.showMessageDialog(this, msg, "About", JOptionPane.INFORMATION_MESSAGE);
-    }
 }
