@@ -65,7 +65,8 @@ public class GrammarInputPanel extends JPanel {
         buildButton = createButton(" Build DFA", new Color(40, 100, 60), new Color(80, 200, 120));
         clearButton = createButton(" Clear", new Color(80, 40, 40), new Color(200, 100, 100));
 
-        clearButton.addActionListener(e -> grammarArea.setText(""));
+        //clearButton.addActionListener(e -> grammarArea.setText(""));
+        
 
         buttonPanel.add(buildButton);
         buttonPanel.add(clearButton);
@@ -110,6 +111,8 @@ public class GrammarInputPanel extends JPanel {
 
     public String getGrammarText() { return grammarArea.getText(); }
     public JButton getBuildButton() { return buildButton; }
+    public JButton getClearButton() {return clearButton; };
+    public JTextArea getGrammarArea() { return grammarArea; }
 
     public void setFeedback(String msg, boolean isError) {
         feedbackLabel.setText("  " + msg);

@@ -182,7 +182,8 @@ public class DFACanvas extends JPanel implements MouseWheelListener, MouseListen
 
         // Header background
         Color headerColor = isHighlighted ? new Color(180, 100, 0) :
-                            isAccepting   ? new Color(30, 90, 40)  : STATE_HEADER_BG;
+                            isAccepting   ? new Color(30, 90, 40)  :
+                            isReduceState(state) ? new Color(80, 40, 100) :STATE_HEADER_BG;
         g2.setColor(headerColor);
         g2.fillRoundRect(x, y, w, DFALayout.HEADER_HEIGHT, 10, 10);
         g2.fillRect(x, y + DFALayout.HEADER_HEIGHT - 5, w, 5);
@@ -206,7 +207,11 @@ public class DFACanvas extends JPanel implements MouseWheelListener, MouseListen
         g2.setColor(isHighlighted ? HIGHLIGHT_COLOR : STATE_TEXT);
         FontMetrics hfm = g2.getFontMetrics();
         String name = state.getName();
-        if (isAccepting) name += "  [acc]";
+        if (isAccepting) 
+        	name += "  [acc]";
+        else if(isReduceState(state)) 
+        	name += "  [reduce]";
+        	
         int nameX = x + (w - hfm.stringWidth(name)) / 2;
         g2.drawString(name, nameX, y + DFALayout.HEADER_HEIGHT - 5);
 
@@ -417,6 +422,17 @@ public class DFACanvas extends JPanel implements MouseWheelListener, MouseListen
         panY = (int)(my - factor * (my - panY));
         scale = newScale;
         repaint();
+    }
+    
+ // ADD this new method:
+    private boolean isReduceState(State state) {
+        for (Item item : state.getItems()) {
+            if (item.isComplete() && 
+                !item.getProduction().getLhs().equals(dfa.getGrammar().getAugmentedStart())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void zoomIn()  { applyZoom(1.2); }

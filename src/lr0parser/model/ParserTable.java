@@ -38,7 +38,7 @@ public class ParserTable {
             if (!nt.equals(grammar.getAugmentedStart())) nonTerminals.add(nt);
         }
 
-        build();
+        build(); // loops through each state of the Built DFA
     }
 
     private void build() {
@@ -55,12 +55,12 @@ public class ParserTable {
                     String lhs = item.getProduction().getLhs();
 
                     if (lhs.equals(augStart)) {
-                        // Accept action on ALL terminals (LR(0) reduces on all terminals)
+                        // Accept action on I1 accepting state 
                         for (String term : terminals) {
                             setAction(sid, term, ACCEPT, state);
                         }
                     } else {
-                        // Reduce action: r<production_index>
+                        // Reduce action: 
                         int prodIdx = grammar.getProductions().indexOf(item.getProduction());
                         String reduceAction = "r" + prodIdx;
                         // Add reduce for all terminals (LR(0): reduce on all)
@@ -78,7 +78,7 @@ public class ParserTable {
 
                 if (grammar.getTerminals().contains(sym)) {
                     // Skip shift if this state is already an accepting state
-                    // Accepting state takes full priority — no shifts allowed
+                    
                     boolean isAcceptingState = actionTable.get(sid).values()
                             .stream().anyMatch(a -> a.equals(ACCEPT));
                     if (isAcceptingState) continue;

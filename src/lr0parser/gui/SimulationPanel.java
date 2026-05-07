@@ -68,6 +68,7 @@ public class SimulationPanel extends JPanel {
         resetBtn.addActionListener(e -> resetSimulation());
         stepBtn.addActionListener(e -> stepSimulation());
 
+        
         btnPanel.add(startBtn);
         btnPanel.add(pauseBtn);
         btnPanel.add(stepBtn);

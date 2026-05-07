@@ -59,6 +59,9 @@ public class MainWindow extends JFrame {
         simPanel     = new SimulationPanel(dfaCanvas);
 
         grammarPanel.getBuildButton().addActionListener(e -> buildDFA());
+        
+        grammarPanel.getClearButton().addActionListener(e -> clearAll());
+        
 
         leftPanel.add(grammarPanel, BorderLayout.NORTH);
         leftPanel.add(simPanel, BorderLayout.CENTER);
@@ -108,7 +111,21 @@ public class MainWindow extends JFrame {
         add(buildStatusBar(), BorderLayout.SOUTH);
     }
 
-    private JPanel buildTitleBar() {
+    private Object clearAll() {
+    	grammarPanel.getGrammarArea().setText("");
+    	
+    	// clear DFA 
+    	//dfaCanvas.setDFA(null);
+    	//dfaCanvas.clearHighlights();
+    	//dfaCanvas.repaint();
+    	
+    	// CLear table
+    	//tablePanel.clearTable();
+    	
+		return null;
+	}
+
+	private JPanel buildTitleBar() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBackground(HEADER_BG);
         panel.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, DIVIDER));
